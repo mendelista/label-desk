@@ -14,6 +14,11 @@ async function pdfjs() {
   return pdfjsLib;
 }
 
+// Limits against huge or hostile files that would freeze the tab.
+export const MAX_PAGES = 50;
+export const MAX_PIXELS = 50e6;
+const tooBig = () => new Error('too-big');
+
 const luma = (d, i) => d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
 
 /**
@@ -88,10 +93,12 @@ export async function readPdf(file, opts) {
   const pdf = await task.promise;
   const res = [];
   try {
+    if (pdf.numPages > MAX_PAGES) throw tooBig();
     for (let n = 1; n <= pdf.numPages; n++) {
       const pg = await pdf.getPage(n);
       const scale = Math.min(4.2, 3600 / pg.getViewport({ scale: 1 }).height);
       const vp = pg.getViewport({ scale });
+      if (vp.width * vp.height > MAX_PIXELS) throw tooBig();
       const cv = whiteCanvas(Math.ceil(vp.width), Math.ceil(vp.height));
       await pg.render({ canvas: cv, viewport: vp, background: '#ffffff' }).promise;
       const t = trim(cv, opts);
@@ -110,6 +117,10 @@ export function readImg(file, opts) {
     const u = URL.createObjectURL(file);
     const im = new Image();
     im.onload = () => {
+      if (im.naturalWidth * im.naturalHeight > MAX_PIXELS) {
+        URL.revokeObjectURL(u);
+        return no(tooBig());
+      }
       const cv = whiteCanvas(im.naturalWidth, im.naturalHeight);
       cv.getContext('2d').drawImage(im, 0, 0);
       URL.revokeObjectURL(u);

@@ -19,7 +19,7 @@ There is no build step: the files in the repository are exactly what is served.
 
 - Keep placement logic in `src/layout.js` pure (no DOM) and add a test for any rule you change.
 - All visible text goes through `src/i18n/`.
-- If you change, add or remove a file the app loads, update the list and bump `VERSION` in `sw.js`.
+- If you add or remove a file the app loads, update the list in `sw.js`. The Pages workflow gives the cache a new name on every deploy.
 - Sample labels in `examples/` are made up; regenerate them with `scripts/make-examples.mjs`.
 
 ## Pull requests

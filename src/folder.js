@@ -84,7 +84,7 @@ export async function readFile(name) {
  */
 export async function match(file) {
   try {
-    if (!supported() || (await permission(false)) !== 'granted') return null;
+    if (!/\.pdf$/i.test(file.name) || !supported() || (await permission(false)) !== 'granted') return null;
     const f = await readFile(file.name);
     return f.size === file.size ? file.name : null;
   } catch (e) {
@@ -106,6 +106,16 @@ export async function remove(names) {
     }
   }
   return { gone, failed };
+}
+
+/** Forget the saved folder (and with it the browser's permission for it). */
+export async function forget() {
+  dir = null;
+  try {
+    await idb('readwrite', (s) => s.delete(KEY));
+  } catch (e) {
+    /* nothing saved */
+  }
 }
 
 export const folderName = () => (dir ? dir.name : '');

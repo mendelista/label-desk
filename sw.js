@@ -1,6 +1,7 @@
 // Offline support. The app shell is cached on install; everything else under this
 // site (PDF fonts, cmaps, wasm) is cached the first time it is used.
-// Bump VERSION whenever a file changes, so returning visitors get the new files.
+// The Pages workflow replaces VERSION with the commit id on every deploy, so returning
+// visitors always get the new files. The value here is only used when running locally.
 const VERSION = 'label-desk-v0.1.0';
 const SHELL = [
   './',
