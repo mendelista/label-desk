@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an idea, a new paper size or a new printer profile
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the problem first, then the change you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: printer
+    attributes:
+      label: For a printer profile
+      description: Printer model, which tray, which edge of the sheet goes in first, and whether a cut sheet jams.

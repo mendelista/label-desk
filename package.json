@@ -1,0 +1,13 @@
+{
+  "name": "label-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fit shipping label PDFs onto part of an A4 sheet or an A6 piece and print them on a normal printer. Runs entirely in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

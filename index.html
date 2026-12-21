@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label Desk</title>
+<meta name="description" content="Fit shipping label PDFs onto a quarter of an A4 sheet or an A6 piece and print them on a normal printer. Runs entirely in your browser.">
+<meta name="theme-color" content="#d9c7a2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1 data-t="title">Label Desk</h1>
+  <p data-t="tagline"></p>
+  <button class="lang" id="lang" type="button"></button>
+</header>
+
+<main class="wrap">
+  <div class="col">
+    <section class="card" aria-labelledby="h-add">
+      <h2 id="h-add" data-t="labels"></h2>
+      <label class="drop" id="drop" for="file">
+        <strong data-t="dropStrong"></strong>
+        <span data-t="dropSmall"></span>
+        <input id="file" type="file" accept="application/pdf,image/*" multiple hidden>
+      </label>
+      <div class="folder" id="folder" hidden>
+        <div class="row">
+          <button class="btn small" id="folder-add" type="button" hidden data-t="fromFolderBtn"></button>
+          <button class="btn small" id="folder-pick" type="button"></button>
+        </div>
+        <p class="hint" id="folder-hint"></p>
+        <div id="folder-list"></div>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="empty" data-t="empty"></p>
+    </section>
+    <section class="card">
+      <details>
+        <summary data-t="printedTitle"></summary>
+        <ol class="hist" id="hist"></ol>
+      </details>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-sheet">
+    <div class="bar">
+      <h2 id="h-sheet" data-t="paper"></h2>
+      <label class="field"><span data-t="paperLabel"></span><select id="paper"></select></label>
+      <label class="field"><span data-t="printerLabel"></span><select id="printer"></select></label>
+    </div>
+    <div class="sheets" id="sheets"></div>
+    <p class="legend" id="legend"></p>
+    <label class="chk" id="riskrow"><input type="checkbox" id="risk"> <span data-t="useRisky"></span></label>
+    <div class="how" id="how"></div>
+    <div class="acts">
+      <button class="btn main" id="dl" type="button" disabled data-t="download"></button>
+      <button class="btn" id="done" type="button" disabled></button>
+      <button class="btn" id="fresh" type="button" data-t="fresh"></button>
+    </div>
+    <p class="msg" id="dlmsg" role="status"></p>
+  </section>
+</main>
+
+<section class="settings">
+  <details class="card">
+    <summary data-t="settings"></summary>
+    <div class="grid">
+      <div>
+        <h3 data-t="processTitle"></h3>
+        <label class="field"><span data-t="edge"></span><input type="number" id="edge" min="1" max="254"></label>
+        <p class="help" data-t="edgeHelp"></p>
+        <label class="field"><span data-t="bw"></span><input type="number" id="bw" min="1" max="254"></label>
+        <p class="help" data-t="bwHelp"></p>
+        <label class="chk"><input type="checkbox" id="mono"> <span data-t="mono"></span></label>
+      </div>
+      <div id="delete-box" hidden>
+        <h3 data-t="folder"></h3>
+        <label class="chk"><input type="checkbox" id="delete-after"> <span data-t="deleteAfter"></span></label>
+        <p class="help" data-t="deleteAfterHelp"></p>
+      </div>
+      <div class="acts">
+        <button class="btn small" id="export" type="button" data-t="exportSettings"></button>
+        <label class="btn small" for="import-file" data-t="importSettings" style="display:inline-flex;align-items:center"></label>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+        <button class="btn small" id="reset" type="button" data-t="resetDefaults"></button>
+      </div>
+    </div>
+    <p class="msg" id="setmsg" role="status"></p>
+  </details>
+</section>
+
+<footer class="foot">
+  <span data-t="privacy"></span>
+  <a href="https://github.com/mendelista/label-desk" data-t="source"></a>
+</footer>
+
+<script src="vendor/jspdf/jspdf.umd.min.js" defer></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
