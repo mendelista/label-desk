@@ -1,0 +1,37 @@
+name: Bug report
+description: Something does not work, or a label comes out wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach a real shipping label with someone's name, address, phone number or tracking code.** Blank them out first, or describe the problem instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where did the label come from?
+      placeholder: e.g. Amazon, Hepsiburada, Etsy, DHL
+  - type: dropdown
+    id: paper
+    attributes:
+      label: Paper
+      options: [A4 quarter sheets, A4 half sheets, A6, US Letter quarter sheets, 4×6 in, Other]
+  - type: input
+    id: printer
+    attributes:
+      label: Printer model and tray
+      placeholder: e.g. model name, rear tray
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      placeholder: e.g. Chrome 131 on Windows 11
+    validations:
+      required: true
