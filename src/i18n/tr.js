@@ -18,6 +18,7 @@ export default {
   reading: (name) => `Okunuyor: ${name} …`,
   added: (n) => `${n} etiket eklendi.`,
   unreadable: (names) => `Okunamadı: ${names}`,
+  tooBig: (names) => `Çok büyük (50 sayfadan fazla ya da çok büyük bir resim): ${names}`,
   saveFailed: 'Tarayıcı listeyi saklayamadı (dolmuş olabilir); sayfa kapanırsa etiketleri yeniden eklemen gerekir.',
   pdfLibFailed: 'PDF okuyucu yüklenemedi. Sayfayı yenile.',
 
@@ -120,6 +121,9 @@ export default {
   importOk: 'Ayarlar içe aktarıldı.',
   importBad: 'Bu dosya bir Label Desk ayar dosyası değil.',
   resetDefaults: 'Varsayılanlara dön',
+  wipeData: 'Kayıtlı tüm verileri sil',
+  confirmWipe: 'Bekleyen etiketler, basılanlar listesi, ayarlar ve hatırlanan klasör bu tarayıcıdan silinsin mi? Klasördeki dosyalara dokunulmaz.',
+  wiped: 'Label Desk\'in bu tarayıcıdaki tüm verileri silindi.',
 
   privacy: 'Her şey bu tarayıcıda olur. Etiketlerin hiçbir yere yüklenmez.',
   source: 'Kaynak kod',

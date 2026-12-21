@@ -18,6 +18,7 @@ export default {
   reading: (name) => `Reading ${name} …`,
   added: (n) => (n === 1 ? '1 label added.' : `${n} labels added.`),
   unreadable: (names) => `Could not read: ${names}`,
+  tooBig: (names) => `Too large (more than 50 pages or a very big image): ${names}`,
   saveFailed: 'The browser could not store the list (it may be full). If you close the page you will need to add the labels again.',
   pdfLibFailed: 'The PDF reader could not be loaded. Reload the page.',
 
@@ -120,6 +121,9 @@ export default {
   importOk: 'Settings imported.',
   importBad: 'That file is not a Label Desk settings file.',
   resetDefaults: 'Reset to defaults',
+  wipeData: 'Delete all saved data',
+  confirmWipe: 'Delete the waiting labels, the printed list, your settings and the remembered folder from this browser? Files in the folder are not touched.',
+  wiped: 'All Label Desk data was deleted from this browser.',
 
   privacy: 'Everything happens in this browser. Your labels are never uploaded anywhere.',
   source: 'Source code',

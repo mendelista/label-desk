@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Label Desk</title>
 <meta name="description" content="Fit shipping label PDFs onto a quarter of an A4 sheet or an A6 piece and print them on a normal printer. Runs entirely in your browser.">
@@ -89,6 +90,7 @@
         <label class="btn small" for="import-file" data-t="importSettings" style="display:inline-flex;align-items:center"></label>
         <input id="import-file" type="file" accept="application/json,.json" hidden>
         <button class="btn small" id="reset" type="button" data-t="resetDefaults"></button>
+        <button class="btn small" id="wipe" type="button" data-t="wipeData"></button>
       </div>
     </div>
     <p class="msg" id="setmsg" role="status"></p>

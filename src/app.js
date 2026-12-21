@@ -6,6 +6,12 @@ import * as store from './storage.js';
 import * as folder from './folder.js';
 import { LANGS, pickLang } from './i18n/index.js';
 
+// Refuse to run inside another site's frame (clickjacking).
+if (window.top !== window.self) {
+  document.documentElement.textContent = '';
+  throw new Error('Label Desk does not run inside a frame');
+}
+
 let S = store.load();
 let T = LANGS[pickLang(S.lang)];
 
@@ -53,6 +59,7 @@ function applyLang() {
 async function addFiles(files, names = []) {
   let added = 0;
   const bad = [];
+  const big = [];
   for (const [k, f] of files.entries()) {
     const file = names[k] || (await folder.match(f));
     msg(T.reading(f.name));
@@ -65,12 +72,13 @@ async function addFiles(files, names = []) {
       if (!parts.length) bad.push(f.name);
     } catch (e) {
       console.error(e);
-      bad.push(f.name);
+      (e && e.message === 'too-big' ? big : bad).push(f.name);
     }
   }
   save();
   render();
-  msg([added ? T.added(added) : '', bad.length ? T.unreadable(bad.join(', ')) : ''].filter(Boolean).join(' '), bad.length && !added);
+  const fail = bad.length || big.length;
+  msg([added ? T.added(added) : '', bad.length ? T.unreadable(bad.join(', ')) : '', big.length ? T.tooBig(big.join(', ')) : ''].filter(Boolean).join(' '), fail && !added);
 }
 
 // ---------- drawing ----------
@@ -100,7 +108,7 @@ function sheetHtml(sh, k, P) {
       let inner;
       if (l) {
         const r = placeLabel(l, q, pa);
-        inner = `<img alt="${esc(l.name)}" src="${l.src}" style="left:${pct(r.x - s.x, s.w)};top:${pct(r.y - s.y, s.h)};width:${pct(r.w, s.w)};height:${pct(r.h, s.h)}">`;
+        inner = `<img alt="${esc(l.name)}" src="${esc(l.src)}" style="left:${pct(r.x - s.x, s.w)};top:${pct(r.y - s.y, s.h)};width:${pct(r.w, s.w)};height:${pct(r.h, s.h)}">`;
       } else inner = cut ? T.cut : risk ? T.risky : single ? T.addLabel : T.free;
       if (sh.first) {
         const what = l ? esc(l.name) : inner;
@@ -124,7 +132,7 @@ function render() {
 
   $('list').innerHTML = S.labels
     .map(
-      (l, k) => `<li><img alt="" src="${l.src}"><div><div class="nm">${esc(l.name)}</div><div class="sm">${esc(T.queuePos(k + 1))}${l.file ? ' · ' + esc(T.fromFolder) : ''}</div></div><div class="ic">` +
+      (l, k) => `<li><img alt="" src="${esc(l.src)}"><div><div class="nm">${esc(l.name)}</div><div class="sm">${esc(T.queuePos(k + 1))}${l.file ? ' · ' + esc(T.fromFolder) : ''}</div></div><div class="ic">` +
         `<button type="button" data-up="${k}" aria-label="${esc(T.up)}" ${k ? '' : 'disabled'}>↑</button>` +
         `<button type="button" data-dn="${k}" aria-label="${esc(T.down)}" ${k < S.labels.length - 1 ? '' : 'disabled'}>↓</button>` +
         `<button type="button" data-rot="${k}" aria-label="${esc(T.rotate)}">↻</button>` +
@@ -314,6 +322,17 @@ $('reset').onclick = () => {
   save();
   settingsUi();
   applyLang();
+};
+
+$('wipe').onclick = async () => {
+  if (!window.confirm(T.confirmWipe)) return;
+  store.wipe();
+  await folder.forget();
+  S = store.load();
+  settingsUi();
+  applyLang();
+  $('folder-list').innerHTML = '';
+  msg(T.wiped, false, 'setmsg');
 };
 
 // ---------- folder (Chrome / Edge only) ----------

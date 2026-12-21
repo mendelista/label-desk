@@ -2,6 +2,18 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+- Content Security Policy: only the app's own scripts, styles, fonts and workers can load.
+- Stored labels are checked when loaded; anything that is not an app-made PNG is dropped, and image sources are escaped.
+- The app refuses to run inside another site's frame.
+- Limits for huge files: at most 50 PDF pages and 50 megapixels per page or image.
+- "Delete after printing" only matches dropped PDF files with the folder.
+- New "Delete all saved data" button in the settings.
+- The service worker cache gets a new name on every deploy, so fixes reach returning visitors.
+- GitHub Actions: no saved checkout credentials; Dependabot keeps the actions up to date.
+
 ## [0.1.0] - 2026-12-21
 
 First public version, rebuilt from a personal single-file tool.

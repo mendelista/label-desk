@@ -17,14 +17,30 @@ export const defaults = () => ({
   deleteAfter: false, // delete folder files after printing
 });
 
+// Labels are only ever PNG images made by the app itself. Anything else in storage
+// (a broken or tampered record) is dropped instead of being put into the page.
+const PNG = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
+const okLabel = (l) =>
+  !!l && typeof l.src === 'string' && PNG.test(l.src) && typeof l.name === 'string' &&
+  Number.isFinite(l.w) && Number.isFinite(l.h) && (l.file == null || typeof l.file === 'string');
+
+/** Forget everything Label Desk keeps in localStorage. */
+export function wipe(ls = globalThis.localStorage) {
+  try {
+    ls.removeItem(KEY);
+  } catch (e) {
+    /* nothing stored */
+  }
+}
+
 /** Fill in missing fields and drop unknown profile ids. */
 export function migrate(raw) {
   const s = { ...defaults(), ...(raw || {}) };
   if (!PAPERS[s.paper]) s.paper = DEFAULT_PAPER;
   if (!PRINTERS[s.printer]) s.printer = DEFAULT_PRINTER;
   s.process = { ...DEFAULT_PROCESS, ...(s.process || {}) };
-  if (!Array.isArray(s.labels)) s.labels = [];
-  if (!Array.isArray(s.hist)) s.hist = [];
+  s.labels = Array.isArray(s.labels) ? s.labels.filter(okLabel) : [];
+  s.hist = Array.isArray(s.hist) ? s.hist.filter((h) => h && typeof h.name === 'string' && typeof h.date === 'string') : [];
   if (!Array.isArray(s.used)) s.used = [];
   return s;
 }
